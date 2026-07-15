@@ -13,3 +13,7 @@ class UserSignupBody(BaseModel):
     name:str = Field(...,description="User's name")
     email:str = Field(EmailStr,description="User's email")
     password:str = Field(...,description="User's password")
+
+class UserSigninBody(BaseModel):
+    email: str = Field(EmailStr, description="User's email")
+    password: str = Field(..., description="User's password")

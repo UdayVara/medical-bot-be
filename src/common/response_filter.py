@@ -11,5 +11,5 @@ def success_response(
     return ApiResponse(
         message=message,
         data=data,
-        code= statusCode
+        statusCode= statusCode
     )
