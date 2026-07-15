@@ -22,3 +22,8 @@ class User(Base):
         index=True,
         nullable=False
     )
+
+    password: Mapped[str] = mapped_column(
+        String(),
+        nullable=False,
+    )

@@ -1,4 +1,4 @@
-from utils.db.db import SessionLocal
+from src.utils.db.db import SessionLocal
 
 
 def get_db():
