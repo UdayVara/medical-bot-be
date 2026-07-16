@@ -11,9 +11,6 @@ from src.utils.db.get_db import get_db
 
 auth_router = APIRouter()
 
-@auth_router.get("/auth/login")
-def login():
-    return {"message":"Success"}
 
 @auth_router.post("/auth/signup",response_model=ApiResponse[AuthSchema])
 def signup(body:UserSignupBody,db:Session = Depends(get_db)):
