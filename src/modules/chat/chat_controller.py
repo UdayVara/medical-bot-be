@@ -5,8 +5,10 @@ from src.modules.chat.chat_service import AskService
 
 chat_router = APIRouter()
 
+
 @chat_router.post("/ask")
-async def ask(body:AskPayload):
+async def ask(body: AskPayload):
+
     answer = await AskService(body.query)
 
     return {
