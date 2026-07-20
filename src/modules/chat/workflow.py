@@ -18,7 +18,7 @@ from langchain_tavily import TavilySearch
 # ============================================================
 
 llm = ChatOllama(
-    model="llama3.1:8b",
+    model="qwen3.5:4b",
     temperature=0,
 )
 
