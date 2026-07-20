@@ -1,7 +1,10 @@
+from uuid import UUID
+
 from pydantic import BaseModel, Field, EmailStr
 
 
 class UserSchema(BaseModel):
+    id:UUID = Field(...,description="User's id")
     name:str = Field(...,description="User's name")
     email:str = Field(...,description="User's email")
 
