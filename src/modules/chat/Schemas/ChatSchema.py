@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 
 class AskPayload(BaseModel):
     query:str = Field(...,description="Query string of User to be asked to AI",min_length=2)
-
+    conversationId:UUID = Field(...,description="Conversation ID to which the query belongs")
 
 class AskResponse(BaseModel):
     result:str = Field(...,description="Result of AI")

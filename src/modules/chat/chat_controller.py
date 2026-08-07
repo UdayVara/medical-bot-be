@@ -14,11 +14,16 @@ chat_router = APIRouter()
 @chat_router.post("/ask")
 async def ask(
     body: AskPayload,
-    user: dict = Depends(get_current_user)
+    user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
     print("User:", user)
 
-    answer = await AskService(body.query)
+    answer = await AskService(
+        question=body.query,
+        db=db,
+        conversation_id=body.conversationId,
+    )
 
     return {
         "result": answer
