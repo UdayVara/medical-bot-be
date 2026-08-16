@@ -84,3 +84,14 @@ async def create_conversation(user: dict, db: Session):
             status_code=500,
             detail="Failed to create conversation"
         )
+
+def get_conversations(user: dict, db: Session):
+    try:
+        conversations = db.query(Conversation).filter(Conversation.user_id == UUID(user["id"])).all()
+        return conversations
+    except Exception as e:
+        print("Get Conversations Error:", e)
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to retrieve conversations"
+        )

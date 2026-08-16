@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 from sqlalchemy import create_engine
@@ -10,7 +10,9 @@ from src.models.base import Base
 from src.models.conversation import Conversation
 from src.models.messages import Message
 from src.models.user import User
+from src.modules.chat.chat_controller import ask
 from src.modules.chat.chat_service import AskService
+from src.modules.chat.Schemas.ChatSchema import AskPayload
 
 
 class ChatHistoryTestCase(unittest.IsolatedAsyncioTestCase):
@@ -69,6 +71,18 @@ class ChatHistoryTestCase(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(passed_messages[1].content, "Hi there")
                 self.assertEqual(passed_messages[2].content, "How are you?")
                 self.assertEqual(answer, "Sure")
+
+    async def test_ask_controller_returns_plain_text_answer(self):
+        user_id = str(uuid4())
+
+        with patch("src.modules.chat.chat_controller.AskService", new=AsyncMock(return_value="Hey there!")):
+            response = await ask(
+                body=AskPayload(query="Hello", conversationId=self.conversation_id),
+                user={"id": user_id},
+                db=None,
+            )
+
+            self.assertEqual(response, "Hey there!")
 
 
 if __name__ == "__main__":
